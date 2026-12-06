@@ -2473,8 +2473,9 @@ function wdAgain(id){
 
 
 
-const APP_VERSION='v90';
+const APP_VERSION='v91';
 const CHANGELOG = [
+  {v:'v91', date:'2026-12-06', items:['New routines show the quick name picks (Push Day, Upper Body…), not just the setup guide','Tapping an exercise name scrolls it up so the phone keyboard doesn\'t hide the suggestions','Search lists the most common exercise first ("bench" → Bench Press before Bench Dip)']},
   {v:'v90', date:'2026-12-06', items:['Exercise names you already use are never swapped for the library name (so "Lat pull down" stays yours and keeps its history)','Search understands plurals: "chin ups", "dips", "lunges"']},
   {v:'v89', date:'2026-12-06', items:['Import: if a backup says kg but the numbers are clearly pounds (45 bar), the app asks which unit is right and fixes the label without changing your numbers','Import skips the new-user guide and drops the old theme setting']},
   {v:'v88', date:'2026-12-06', items:['Installable: add Gym Cat to your home screen with the beanie cat icon','Works offline after the first visit','Asks the phone to keep your data safe (persistent storage)','Backup reminder on Home after 3+ workouts if there is no backup in 14 days','Backup files are now named gymcat-backup-DATE.json']},
@@ -3629,6 +3630,8 @@ function reSug(i,v){
   el.innerHTML=(!q&&sug.length?'<div class="lib-cap">Your exercises</div>':'')+sug.map(x=>libRow(x,r.type,`rePickName(${i},NAME)`)).join('')
     +(!q?`<button type="button" class="lib-browse" onmousedown="event.preventDefault()" onclick="libOpenBrowse('routine')">🔍 Browse by muscle</button>`:'');
 }
+// Phone keyboards cover the bottom half of the screen. Scroll the box up so the suggestions under it stay visible.
+function libLift(el){ setTimeout(()=>{ const y=el.getBoundingClientRect().top+window.scrollY-90; if(el.getBoundingClientRect().top>160) window.scrollTo({top:y,behavior:'smooth'}); },250); }
 function reSugClose(i){ const el=document.getElementById('re-sug-'+i); if(el) el.innerHTML=''; }
 function rePickName(i,n){ const r=window._routineRows[i]; if(!r) return; const e=libFind(n);
   const inp=document.querySelectorAll('.re-name')[i]; if(inp){ inp.onchange=null; inp.value=n; inp.blur(); }  // stop the old box from saving the typed text over the pick
@@ -3664,7 +3667,7 @@ function reCard(r,i,n){
   if(window._reReorder){
     return `<div class="re-crow"><span class="re-num">${i+1}</span><span class="re-cname">${esc(r.name||'New exercise')}</span>${mv}</div>`;
   }
-  const head = `<div class="re-head"><span class="re-num">${i+1}</span><input class="re-name" value="${esc(r.name||'')}" placeholder="Exercise name" aria-label="Exercise ${i+1} name" autocomplete="off" oninput="reSug(${i},this.value)" onfocus="reSug(${i},this.value)" onblur="setTimeout(()=>reSugClose(${i}),150)" onchange="reRowName(${i},this.value)">${mv}</div><div class="lib-list re-sug" id="re-sug-${i}"></div>`;
+  const head = `<div class="re-head"><span class="re-num">${i+1}</span><input class="re-name" value="${esc(r.name||'')}" placeholder="Exercise name" aria-label="Exercise ${i+1} name" autocomplete="off" oninput="reSug(${i},this.value)" onfocus="reSug(${i},this.value);libLift(this)" onblur="setTimeout(()=>reSugClose(${i}),150)" onchange="reRowName(${i},this.value)">${mv}</div><div class="lib-list re-sug" id="re-sug-${i}"></div>`;
   if(r.type==='timed'||r.type==='amrap'){
     return `<div class="re-card">${head}<p class="re-note">${r.type==='timed'?'Timed exercise':'AMRAP · '+(r.timeCap||10)+' min'} — no auto changes.</p><button type="button" class="re-remove" onclick="reRemove(${i})">Remove exercise</button></div>`;
   }
@@ -3691,7 +3694,8 @@ function renderRoutineEdit(){
     ? `<p class="re-hint">Use ▲ ▼ to change the order. Tap Done when finished.</p><div class="re-list">${rows.map((r,i)=>reCard(r,i,rows.length)).join('')}</div>`
     : rows.map((r,i)=>reCard(r,i,rows.length)).join('');
   const gd=!!window._gdOn;
-  const quick=gd?`<div class="re-quick">${['Push Day','Pull Day','Leg Day','Full Body','Upper Body','Lower Body'].map(n=>`<button type="button" class="px-chip${(window._reName||'')===n?' on':''}" onclick="reSetName('${n}');reRerender()">${n}</button>`).join('')}</div>`:'';
+  // quick name picks: in the guide and whenever you make a new routine
+  const quick=(gd||isNew)?`<div class="re-quick">${['Push Day','Pull Day','Leg Day','Full Body','Upper Body','Lower Body'].map(n=>`<button type="button" class="px-chip${(window._reName||'')===n?' on':''}" onclick="reSetName('${n}');reRerender()">${n}</button>`).join('')}</div>`:'';
   const top = gd
     ? `${gdTop(3,'goBack()')}<div class="gu-head"><h1>Build your first routine</h1><p>A routine is a list of exercises you repeat, like "Push Day". Add a few to start.</p></div>${gdTip('Tap a name below or type your own. Then name your first exercise.','r1')}`
     : `<div class="header-bar re-top"><button type="button" class="btn-exit" aria-label="Back" onclick="goBack()">‹</button><h1>${isNew?'New routine':'Edit routine'}</h1>
@@ -4135,14 +4139,15 @@ function libSearch(q, type, limit){
   pool.forEach(e=>{
     const nm=libNorm(e.name); let sc=0, why='';
     const al=e.alias.find(a=>a===n)||e.alias.find(a=>a.startsWith(n));
-    if(al){ sc=al===n?100:92; why=al.length<=6?al.toUpperCase():''; }
+    if(al){ sc=al===n?100:85; why=al.length<=6?al.toUpperCase():''; }   // a full name starting with the text beats a nickname starting with it
     else if(nm===n) sc=100;
     else if(nm.startsWith(n)) sc=90;
     else if(libWordsMatch(words,nm)) sc=75;
     else { const a2=e.alias.find(a=>libWordsMatch(words,a)); if(a2){ sc=60; why=a2.length<=6?a2.toUpperCase():''; } }
     if(sc){ if(mineSet.has(nm)) sc+=15; out.push({name:e.name,muscle:e.muscle,eq:e.eq,mine:mineSet.has(nm),why,sc}); }
   });
-  return out.sort((a,b)=>b.sc-a.sc||a.name.length-b.name.length).slice(0,limit||6);
+  const rank=n=>{ const i=GC_LIB.findIndex(e=>libNorm(e.name)===libNorm(n)); return i<0?999:i; };
+  return out.sort((a,b)=>b.sc-a.sc||rank(a.name)-rank(b.name)).slice(0,limit||6);
 }
 // every typed word must start a word in the text: "lat" matches "Lat Pulldown" but not "flat bench"
 function libWordsMatch(words,text){ const tw=text.split(' '); return words.every(w=>tw.some(t=>t.startsWith(w))); }

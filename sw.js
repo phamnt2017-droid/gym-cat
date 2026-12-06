@@ -1,6 +1,6 @@
 // Gym Cat service worker: keeps a copy of the app on the phone so it opens with no signal.
 // When you upload a new version, change CACHE (v88 -> v89...) so phones pick up the update.
-const CACHE = 'gymcat-v90';
+const CACHE = 'gymcat-v91';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
