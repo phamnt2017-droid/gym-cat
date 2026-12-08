@@ -646,6 +646,24 @@ label{color:#9AA3B2}
 .lv-hint{font-size:12px;color:#9AA3B2;line-height:1.45}
 .ed-heart{position:absolute;font-size:22px;animation:edheart 2.2s ease-out infinite;pointer-events:none}
 @keyframes edheart{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.lu-badge{padding:10px 24px;border-radius:999px;color:#2A1F05;font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;letter-spacing:.03em;box-shadow:0 6px 28px rgba(242,194,48,.35);background:linear-gradient(100deg,#F2C230 0%,#FFE48A 45%,#F2C230 60%,#E0A21E 100%);background-size:200% 100%;animation:edzoom .55s ease-out both,lushine 2.4s linear infinite}
+.lu-arrow{display:inline-block;animation:luarrow .9s ease-in-out infinite}
+@keyframes lushine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes luarrow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lu-pop{cursor:default}
+.lu-pop .ed-cat{width:150px}
+.lu-box{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:14px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.lu-box small{font-size:12px;font-weight:700;color:#9AA3B2;letter-spacing:.06em;text-align:left}
+.lu-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lu-opts button{height:64px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;background:rgba(255,255,255,.05);color:#F2F4F7;border:1px solid rgba(255,255,255,.18);font-family:inherit}
+.lu-opts button b{font-size:18px}.lu-opts button span{font-size:12px;opacity:.85}
+.lu-opts button.on{background:var(--gc-acc);color:#0E1116;border-color:var(--gc-acc)}
+.lu-res{font-size:14px;color:#C3C9D4}
+.lu-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.lu-btns button{height:52px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.lu-keep{border:1px solid #3A4250;background:transparent;color:#F2F4F7}
+.lu-go{border:none;background:var(--gc-acc);color:#0E1116;font-size:16px!important}
+@media (prefers-reduced-motion:reduce){.lu-badge,.lu-arrow{animation:none}}
 .ed-pop{position:fixed;inset:0;z-index:320;background:rgba(8,10,14,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px calc(30px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;cursor:pointer;border:0;width:100%;color:#F2F4F7;font:inherit}
 .ed-bubble{padding:10px 22px;border-radius:999px;background:#F6EEE3;color:#0E1116;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:.02em;box-shadow:0 6px 24px rgba(0,0,0,.4);animation:edzoom .55s ease-out both}
 .ed-cat{position:relative;display:block;animation:edrise .45s .1s ease-out both}
@@ -1228,9 +1246,17 @@ function waveSets(oneRM, week){
   };
 }
 
-function advanceWaveWeek(name){
+function advanceWaveWeek(name, pickedBump, base){
   const p=getLiftProg(name);
   let next=(p.week||1)+1;
+  if(next>4 && pickedBump!=null && (base||p.tm||get1RM(name))){
+    // you picked the raise on the Level up screen (0 = keep the same max); it matches the preview you saw
+    const newRM=luNext(base||p.tm||get1RM(name), pickedBump);
+    state.maxes[normName(name)]=newRM;
+    setLiftProg(name,{e1rm:newRM, tm:newRM, week:1, cycle:(p.cycle||1)+1});
+    saveData(state);
+    return 1;
+  }
   if(next>4){
     // New cycle: bump 1RM by +5 upper / +10 lower (or ~2.5–5%)
     const cur = p.tm || get1RM(name) || 0;
@@ -2511,120 +2537,27 @@ function wdAgain(id){
 
 
 
-const APP_VERSION='v96';
+const APP_VERSION='v97';
 const CHANGELOG = [
+  {v:'v97', date:'2026-12-07', items:['LEVEL UP! When a set earns a heavier weight, pick your jump: +2.5, +5 or +10 lbs (+1.25, +2.5 or +5 kg), or keep it the same','Cleaner What\'s new page']},
   {v:'v96', date:'2026-12-07', items:['Finish screen Done button is full size again','Cheers polish']},
   {v:'v95', date:'2026-12-07', items:['No rest timer after the very last set of the workout. You go straight to the big Finish workout button']},
   {v:'v94', date:'2026-12-07', items:['Finishing an exercise pops up a big cat cheer for 3 seconds with what you did and what\'s next (tap to close). The last exercise says YOU DID IT! and points to Finish workout']},
   {v:'v93', date:'2026-12-07', items:['The rest timer remembers your choice for each exercise. Tap −15s or +30s once and that lift starts there next set and next workout']},
-  {v:'v92', date:'2026-12-07', items:['Switching lbs ↔ kg on the setup guide\'s starting-weights screen now converts the numbers you typed (165 lbs → 75 kg), not just the label']},
-  {v:'v91', date:'2026-12-06', items:['New routines show the quick name picks (Push Day, Upper Body…), not just the setup guide','Tapping an exercise name scrolls it up so the phone keyboard doesn\'t hide the suggestions','Search lists the most common exercise first ("bench" → Bench Press before Bench Dip)']},
-  {v:'v90', date:'2026-12-06', items:['Exercise names you already use are never swapped for the library name (so "Lat pull down" stays yours and keeps its history)','Search understands plurals: "chin ups", "dips", "lunges"']},
-  {v:'v89', date:'2026-12-06', items:['Import: if a backup says kg but the numbers are clearly pounds (45 bar), the app asks which unit is right and fixes the label without changing your numbers','Import skips the new-user guide and drops the old theme setting']},
-  {v:'v88', date:'2026-12-06', items:['Installable: add Gym Cat to your home screen with the beanie cat icon','Works offline after the first visit','Asks the phone to keep your data safe (persistent storage)','Backup reminder on Home after 3+ workouts if there is no backup in 14 days','Backup files are now named gymcat-backup-DATE.json']},
-  {v:'v87', date:'2026-12-06', items:['Exercise library: 128 exercises with muscle and equipment','Name suggestions while you type in Add exercise and the routine editor. Shorthand works: rdl, ohp, db bench, bss, kb swing','Your own exercises show first, and any name you type still works','Big-lift detection is smarter: dumbbell, machine and one-leg versions (DB bench, RDL, goblet squat) now start on Hypertrophy','New Browse by muscle screen: pick a muscle, filter by equipment, add several at once']},
-  {v:'v86', date:'2026-12-06', items:['Fix: starting a routine or quick workout while one was unfinished silently deleted the unfinished one. Now it asks: Resume it, or Start new','Workouts remember which routine they came from, so renaming a routine keeps its "last done" and Up next order','Home: Up next says Resume when that routine is in progress, and the In progress card counts sets (1 of 3 sets done)']},
-  {v:'v85', date:'2026-12-06', items:['Fix: switching lbs ↔ kg now converts your maxes, start weights and past workouts (a 225 lbs bench became "225 kg" before)','Settings: removed Hypertrophy start (it did nothing), clearer Rest timer note','New routines now use your Target reps setting','Export for Excel: local date and time, weight unit in the header, no empty RPE column, accents show correctly','Fix: importing a backup with no settings no longer switches you to kg']},
-  {v:'v84', date:'2026-12-06', items:['Progress and Help: removed the ‹ back arrow so every bottom tab page matches (Home, Routines, Progress, Help)']},
-  {v:'v83', date:'2026-12-06', items:['New Plates pop-up: picture of the bar with colored plates, − / + target, one-tap bar weight, updates as you tap, warns when a weight can\'t be made exactly','New Edit workout pop-up: Today / Yesterday / original day buttons plus date and time','New Share workout pop-up: preview of what gets sent, Copy as text, Share… (phone share menu), Download Word file']},
-  {v:'v82', date:'2026-12-06', items:['Ask Mochi: rewrote every answer to match the app as it is now (old answers mentioned the 1RMs tab, warm-ups, RPE and a WOD generator)','Fix: changing a past workout\'s date moved it by your time zone (6 hours in Guatemala) every time you saved','Fix: plate calculator now warns when the weight can\'t be made exactly with standard plates','Do this workout again now works even if the routine was deleted or renamed']},
-  {v:'v81', date:'2026-12-06', items:['Program Builder redesign: tap a goal and days, the program preview updates live, one Save button','Add exercise pop-up: − / + for sets, reps and AMRAP time cap; Plan is three tap buttons with a one-line explanation; quick picks change with Weights / Timed / AMRAP; button says Add <name>']},
-  {v:'v80', date:'2026-12-06', items:['Empty Home screen: new Start the setup guide button on top','Clear all data now brings back the new-user guide','Fix: Program Builder Generate button crashed (its workout templates were missing). Added 3- and 4-day Hypertrophy and 1RM programs','Fix: Program Builder now saves each lift on the plan you picked (Hypertrophy = all rep ladder; 1RM = big lifts on the wave)']},
-  {v:'v79', date:'2026-12-06', items:['New-user guide: opens the first time the app is used. 4 steps: pick your cat (or Surprise me), choose your goal with ? explainers and the 1RM formula, build a first routine with tips, enter starting weights with a max calculator','Replay the guide from Help or Settings','All of the phone\'s gray pop-ups (confirm / name boxes) replaced with Gym Cat pop-ups','Program Builder: removed the extra Back button, Strength renamed 1RM','Removed the old Progression tips card on Home (the guide replaces it)']},
-  {v:'v78', date:'2026-12-06', items:['Removed the Easy / Right / Hard rating: you move up only when you hit the weight and reps','Fix: the 1RM wave now follows its percentages exactly (ratings were nudging weights, cutting top-set reps and making the light week heavy)','Fix: the Top set hit! note now checks the wave’s top-set reps','Fix: a new 1RM cycle added +45 lbs instead of +5 (the 2.5% bump was snapping up to a full bar)','Fix: extra sets in the light week now use light-week weights','Removed the rating code, styles and saved rating leftovers']},
-  {v:'v77', date:'2026-12-06', items:['Cleanup: removed 36 unused functions, 166 unused style rules and the old color-scheme styles (about 600 lines lighter)','Fixed: an old copy of Clear All Data was overriding the new Danger zone version','Added a table of contents and clear section labels inside the file, plus notes on the easy-to-extend lists (fur, eyes, gear, cheers, tips)']},
-  {v:'v76', date:'2026-12-06', items:['Cat builder (Settings → Your cat): name, fur, pattern, eyes, gym gear that unlocks as you train','Your cat appears everywhere: Home, workout cheers, Finish, PR card, Help and every pose of the yarn ball rest timer','The app color follows your cat’s eye color (orange, green, gold or blue)','New Settings: auto-save, Training goal (1RM / Hypertrophy / Mix), lbs/kg toggle, − / + buttons, Danger zone that needs DELETE typed','Removed the 9 old color schemes, routine tile colors and card font','New Help: Ask your cat, with answers about your own numbers, plus How it works cards']},
-  {v:'v75', date:'2026-12-06', items:['Progress now holds your 1RMs: New PR card, Your lifts (1RM / Hypertrophy switch), tap a lift to change its plan or weight','1RM calculator slides up from Progress, with working weights and Save as my max','Calendar starts Monday, trained days are orange with a paw, tap a day to see it','Strength trend chart with favorite lifts, plus an All exercises list with search and stars','New History: search, filter chips, grouped by month, win badges; tap a workout for its summary','Workout summary page with ⋯ menu: Export, Do this workout again, Rename, Delete']},
-  {v:'v74', date:'2026-12-05', items:['New workout screen: one exercise at a time, Done group, Coming up with Do next and Reorder','Sets show SET · WEIGHT · REPS with paw-print checks; tap any set to edit it with − / +','Lowering a set asks if you want to lower the rest too','Rest timer and Finish workout live in a bar at the bottom (+30s / Skip)','Cat peeks up with a blinking Nice work! when an exercise is done','New Workout finished screen: stats, how each lift went (Level up / PR / Hold), rate unrated lifts, choose whether to save routine changes','No more pop-up alerts during a workout; Add exercise picks the plan from the name','Fix: Hypertrophy bumps on light dumbbell weights go up one step (20 → 22.5) instead of jumping to 45','+ Add set button under the sets; all pop-ups restyled to the dark Gym Cat look','Smoother, bigger cat pop-up with floating paw prints (plays once per exercise); bubble rotates NICE JOB! / YOU DID IT! / MEOWTASTIC! / YOU DID IT, SARGE!','Full-screen yarn ball rest timer: cat plays on its back, stands up for Get ready! in the last 10 seconds, then shouts GO TIME! and fades away (Hide timer shrinks it to the bottom bar)']},
-  {v:'v73', date:'2026-12-05', items:['Menu is now 4 tabs: Home, Routines, Progress, Help (1RMs button lives on Progress for now)','Back arrow ‹ on every screen instead of the red EXIT; no more Return to Home? pop-up','New full-page routine editor: big ▲▼ buttons, Reorder mode, − / + for sets and reps, plans named 1RM / Hypertrophy / Off','Removed Type and warm-up options; new exercises get a plan from a built-in big-lift list','Fix: editing a routine no longer drops saved set roles, weights and rest times','Fix: Timed and AMRAP exercises no longer crash the workout screen']},
-  {v:'v72', date:'2026-12-05', items:['Week strip: Monday start, date in each circle, tap a day to see what you did','Routine rows: icons replaced by a color dot (uses routine color)','Start empty workout moved to Routines page as Quick workout','New Routines page design','Welcome card for new users with no routines']},
-  {v:'v71', date:'2026-12-05', items:['Accent color changed from lime to calico orange #F28C38 (buttons, highlights, cat eye glints, active menu tab)']},
-  {v:'v70', date:'2026-12-05', items:['New Home: peeking calico cat, combined This week / In progress card, Up next routine + list rows, Start empty workout','Gym photo built into the file (no separate image needed)','New Gym Cat dark theme as default; glass bottom menu with lime active tab']},
-  {v:'v69', date:'2026-12-05', items:['Home screen: gym photo background (fixed), glass cards, Inter + Space Grotesk fonts, lime accent #F28C38']},
-  {v:'v68', date:'2026-12-05', items:['Guard service worker registration against sandboxed context SecurityError']},
-  {v:'v67', date:'2026-08-31', items:['No second confirm on Finish & update; hide Strength week/TOP/Skip chrome on Ladder and Off']},
-  {v:'v66', date:'2026-08-31', items:['Plate calc: changeable bar weight (saved); removed Word export popup after Finish']},
-  {v:'v65', date:'2026-08-25', items:['Batch G: visual system — shared radius/spacing/shadows, softer page bg, calmer cards & buttons']},
-  {v:'v64', date:'2026-08-25', items:['Batch F: Training dashboard Home; removed lbs badge; routine builder exercise reorder']},
-  {v:'v63', date:'2026-08-23', items:['Removed per-set plate hints on workout; plate calculator kept']},
-  {v:'v62', date:'2026-08-23', items:['Thick strikethrough across a set row when checked complete']},
-  {v:'v61', date:'2026-08-23', items:['Routine builder: optional starting weight; blank = first logged set is prescribed']},
-  {v:'v60', date:'2026-08-23', items:['Batch E: plates under each weight; short progression onboarding (hide in Settings)']},
-  {v:'v59', date:'2026-08-23', items:['Batch D: Home Resume workout card; stronger empty states (Build first routine)']},
-  {v:'v58', date:'2026-08-23', items:['Finish & update clears workout draft so Resume popup does not appear']},
-  {v:'v57', date:'2026-08-23', items:['Checked sets: weight and reps fields use the same filled done style as the checkmark']},
-  {v:'v56', date:'2026-08-23', items:['1RM badge only shows when exercise mode is 1RM Strength, not Ladder']},
-  {v:'v55', date:'2026-08-23', items:['Skip Week button uses same red style as Delete / Remove set']},
-  {v:'v54', date:'2026-08-23', items:['Card font White/Black also applies to 1RM, Work/TOP, Skip Week, week labels']},
-  {v:'v53', date:'2026-08-23', items:['Settings: exercise card font White or Black']},
-  {v:'v52', date:'2026-08-23', items:['Exercise cards dark with WHITE text in all themes']},
-  {v:'v51', date:'2026-08-23', items:['Stronger lock: exercise names stay dark on light cards in cyberpunk and all themes']},
-  {v:'v50', date:'2026-08-23', items:['Fresh start: this version does not import history from older Gym Cat versions']},
-  {v:'v49', date:'2026-08-23', items:['Cyberpunk/dark themes: exercise card text forced dark on light cards so names stay visible']},
-  {v:'v48', date:'2026-08-23', items:['Reverted multi-color card fills; single solid page background so light cards stand out']},
-  {v:'v47', date:'2026-08-23', items:['Exercise cards filled with strong colors (reverted in v48)']},
-  {v:'v46', date:'2026-08-23', items:[
-    'Removed exercise icons so names fit fully',
-    'High-contrast exercise cards on all pages',
-    'Compact prescription line (Ladder X/Y @ wt / Week N · TOP)'
-  ]},
-  {v:'v45', date:'2026-08-17', items:[
-    'Brighter vivid routine tile colors',
-    'App icon black background',
-    'Add exercise during workout: Off / 1RM Strength / Hypertrophy Ladder',
-    'Auto-save in-progress workout draft + resume after exit'
-  ]},
-  {v:'v44', date:'2026-08-17', items:['Fix: Hypertrophy Ladder actually bumps weight on Finish when goal is hit; next session loads bumped weight']},
-  {v:'v43', date:'2026-08-14', items:['Fix: Finish & update now saves progression mode (Ladder no longer resets to 1RM Strength)']},
-  {v:'v42', date:'2026-08-14', items:['Fix: start routine crashed when ladder mode treated sets count as array']},
-  {v:'v41', date:'2026-08-14', items:[
-    'Batch B: two progression modes per exercise — Off / 1RM Strength / Hypertrophy Ladder',
-    'Hypertrophy Ladder: first-set weight, sum reps at that weight, bump on goal',
-    'Defaults: Main→1RM Strength, Accessory→Ladder, Warm-up→Off',
-    'Trigger popups for both TOP and ladder goal'
-  ]},
-  {v:'v40', date:'2026-08-14', items:['Removed old 4-option Progression method from Settings']},
-  {v:'v39', date:'2026-08-14', items:['Admin link visible in Settings']},
-  {v:'v38', date:'2026-08-14', items:[
-    'Per-exercise rest remembered (Rest button saves for that lift)',
-    'Settings: Save button',
-    'Popup when TOP set hits progression target reps',
-    'Admin page: version + changelog (Settings → Open Admin)'
-  ]},
-  {v:'v37', date:'2026-08-10', items:[
-    'Routine tile font color (black/white) in Settings'
-  ]},
-  {v:'v36', date:'2026-08-10', items:[
-    'Fixed exercise name blocked by Prog badge layout'
-  ]},
-  {v:'v35', date:'2026-08-10', items:[
-    'Prog ON standout / Prog OFF muted',
-    'Full-tile color fill',
-    'Removed Save only (Finish & update only)',
-    'EXIT on non-Home pages',
-    'Name prompt on empty workout start'
-  ]},
-  {v:'v33-v34', date:'2026-08-09', items:[
-    'Background-safe rest timer',
-    'Type + Prog read-only on workout',
-    '1RM field in routine builder',
-    'Service worker + install pack',
-    'Removed leftover Change type button'
-  ]}
 ];
 // ===== ADMIN: version + changelog =====
 function renderAdmin(){
-  return `<div class="header-bar"><button type="button" class="btn-exit" aria-label="Back" onclick="goBack()">‹</button><h1>Admin</h1></div>
+  return `<div class="header-bar"><button type="button" class="btn-exit" aria-label="Back" onclick="goBack()">‹</button><h1>What's new</h1></div>
   <div class="card">
     <h2 style="margin:0 0 4px;-webkit-user-select:none;user-select:none" onclick="loveTap()">Gym Cat ${APP_VERSION}</h2>
-    <p class="muted text-sm">Builder notes only — does not affect training data.</p>
+    <p class="muted text-sm">The latest updates to Gym Cat.</p>
   </div>
   ${CHANGELOG.map(e=>`
     <div class="admin-entry">
       <h3>${e.v} <span class="muted text-sm">· ${e.date}</span></h3>
       <ul>${e.items.map(i=>`<li>${i}</li>`).join('')}</ul>
     </div>`).join('')}
-  <p class="muted text-sm" style="text-align:center;margin-top:16px">Batch B (two progression modes) not shipped yet.</p>`;
+`;
 }
 
 // ===== SETTINGS =====
@@ -2690,7 +2623,7 @@ function renderSettings(){
     </div>
     <h2 class="st-h">About</h2>
     <div class="px-card"><div class="st-row" onclick="loveTap()" style="cursor:default;-webkit-user-select:none;user-select:none"><span class="st-txt"><b>Version</b></span><span class="muted">${APP_VERSION}</span></div>
-      <button type="button" class="st-row st-link" onclick="currentPage='admin';render()"><span class="st-txt"><b>What's new &amp; admin</b></span><span class="px-chev">›</span></button></div>
+      <button type="button" class="st-row st-link" onclick="currentPage='admin';render()"><span class="st-txt"><b>What's new</b></span><span class="px-chev">›</span></button></div>
     <h2 class="st-h danger">Danger zone</h2>
     <div class="px-card st-danger"><button type="button" class="st-row st-link" aria-expanded="${!!window._stDanger}" onclick="window._stDanger=!window._stDanger;render()"><span class="st-txt"><b style="color:#F87171">Clear all data</b><small>Deletes every routine, workout and max</small></span><span class="px-chev">${window._stDanger?'⌄':'›'}</span></button>
       ${window._stDanger?`<div class="st-dz"><p>This can't be undone. Export a backup first. To confirm, type <b>DELETE</b>.</p><input id="st-del" placeholder="Type DELETE" autocomplete="off" oninput="document.getElementById('st-delbtn').disabled=this.value.trim()!=='DELETE'"><button type="button" id="st-delbtn" class="st-delbtn" disabled onclick="stClearAll()">Delete everything</button></div>`:''}</div>
@@ -2872,7 +2805,7 @@ function renderActiveWorkout(){
     <button type="button" class="re-add" onclick="showAddExerciseModal()">+ Add exercise</button>
     <div style="height:110px"></div>
     ${bar}
-    ${window._exPop?renderExDonePop():renderRestOverlay()}`;
+    ${window._luPop?renderLevelUp():(window._exPop?renderExDonePop():renderRestOverlay())}`;
 }
 // ===== FULL-SCREEN YARN BALL REST TIMER =====
 let restTotalSecs=0;
@@ -3137,6 +3070,52 @@ function renderLove(){
   <button type="button" class="gc-btn-big" style="width:100%;height:54px;margin-top:14px" onclick="lovePreview()">👀 Preview a pop-up</button>`:''}
   ${window._exPop&&window._exPop.preview?renderExDonePop():''}`;
 }
+// ===== LEVEL UP: the set that earns a heavier weight. You pick the jump =====
+function luSteps(){ return wkUnit()==='kg' ? [1.25,2.5,5] : [2.5,5,10]; }
+function luOpen(ei,kind){
+  const ex=activeWorkout.exercises[ei]; if(!ex || ex._lvl) return;
+  const steps=luSteps(); let cur, def;
+  if(kind==='hyp'){ cur=+ladderPrescribedWeight(ex)||0; def=+(state.settings.plateIncrement)||steps[1]; }
+  else { const p=getLiftProg(ex.name); cur=+(p.tm||get1RM(ex.name)||0); def=wkUnit()==='kg'?(isLowerBody(ex.name)?5:2.5):(isLowerBody(ex.name)?10:5); }
+  if(!(cur>0)) return;
+  let pick=steps.indexOf(def); if(pick<0) pick=1;
+  ex._lvl={kind, cur, sug:pick};
+  window._luPop={ei, kind, cur, pick};
+  if(restSecondsLeft>0) window._restHidden=true;
+  const t=[...document.querySelectorAll('.toast')]; t.forEach(el=>el.remove());
+}
+function luPick(i){ if(window._luPop){ window._luPop.pick=i; render(); } }
+function luDone(keep){
+  const L=window._luPop; if(!L) return;
+  const ex=activeWorkout&&activeWorkout.exercises[L.ei];
+  const add=keep?0:luSteps()[L.pick];
+  if(ex){ ex._bump=add; saveWorkoutDraft(); }
+  const u=wkUnit(), nm=ex?ex.name:'';
+  window._luPop=null;
+  toast(keep ? (L.kind==='hyp'?'Staying at '+L.cur+' '+u+' next time':'Max stays at '+L.cur+' '+u)
+             : (L.kind==='hyp'?nm+' next time: '+luNext(L.cur,add)+' '+u:'New '+nm+' max: '+luNext(L.cur,add)+' '+u), 2600);
+  if(window._exPop){ clearTimeout(window._exPopT); window._exPopT=setTimeout(exPopClose,3000); }
+  else if(restSecondsLeft>0) window._restHidden=false;
+  render();
+}
+function luNext(cur,add){ return Math.round((+cur+(+add||0))*100)/100; }
+function renderLevelUp(){
+  const L=window._luPop; if(!L||!activeWorkout) return '';
+  const ex=activeWorkout.exercises[L.ei]; if(!ex) return '';
+  const u=wkUnit(), steps=luSteps(), hyp=L.kind==='hyp', add=steps[L.pick], nx=luNext(L.cur,add);
+  let head, why;
+  if(hyp){ const g=ladderGoalCount(ex); head=ladderRepsCounted(ex)+' / '+g.total+' reps at '+L.cur+' '+u; why='Goal hit. Time to go heavier.'; }
+  else { head='Week 4 TOP set hit!'; why='Cycle done. Your max goes up and a new 4-week wave starts.'; }
+  return `<div class="ed-pop lu-pop" role="dialog" aria-modal="true" aria-label="Level up">
+    <span class="lu-badge"><span class="lu-arrow">⬆</span> LEVEL UP!</span>
+    <span class="ed-cat"><span style="display:block">${gcCatHeadSvg('gc-lu',{blink:true})}</span></span>
+    <span class="ed-in"><span class="ed-name" style="display:block;font-size:22px">${esc(head)}</span><span class="ed-stat" style="display:block">${esc(ex.name)} · ${why}</span></span>
+    <div class="ed-in lu-box"><small>${hyp?'NEXT TIME, ADD':'RAISE YOUR MAX BY'}</small>
+      <div class="lu-opts">${steps.map((v,i)=>`<button type="button" class="${i===L.pick?'on':''}" aria-pressed="${i===L.pick}" onclick="luPick(${i})"><b>+${v}</b><span>${u}${i===ex._lvl.sug?' · suggested':''}</span></button>`).join('')}</div>
+      <div class="lu-res">${hyp?'Next '+esc(ex.name)+': ':'New '+esc(ex.name)+' max: '}${L.cur} → ${nx} ${u}</div></div>
+    <div class="ed-in lu-btns"><button type="button" class="lu-keep" onclick="luDone(true)">${hyp?'Keep '+L.cur:'Keep max'}</button><button type="button" class="lu-go" onclick="luDone(false)">${hyp?'Go to '+nx+' '+u:'Max '+nx+' '+u}</button></div>
+  </div>`;
+}
 // ===== EXERCISE DONE POP-UP: big cheer + what's next, 3 seconds, tap to close =====
 function exDonePop(ei){
   const w=activeWorkout, ex=w.exercises[ei]; if(!ex) return;
@@ -3160,7 +3139,7 @@ function exDonePop(ei){
   }
   if(!ex._phrase){ const k=(w._celebCount||0)+(state.workouts||[]).length; const ch=gcCheer(last?'YOU DID IT!':GC_CHEERS[k%GC_CHEERS.length]); ex._phrase=ch.t; ex._love=ch.love; w._celebCount=(w._celebCount||0)+1; }
   window._exPop={ei, nextI, last, love:!!ex._love, cheer: ex._phrase, name:ex.name, stat, nextName, nextSub};
-  clearTimeout(window._exPopT); window._exPopT=setTimeout(exPopClose,3000);
+  clearTimeout(window._exPopT); if(!window._luPop) window._exPopT=setTimeout(exPopClose,3000);
 }
 function exPopClose(){
   const p=window._exPop; if(!p) return;
@@ -3485,15 +3464,19 @@ function checkProgressionTrigger(ei, si){
   if(!s || !s.done) return;
 
   if(mode==='strength'){
-    if(s.role!=='top') return;
     const sug = getSuggestion(ex.name, ex.sets, ex.targetReps, ex);
+    // the TOP set: tagged, or the wave's top set position (same rule the finish screen uses)
+    const topIdx=(sug&&typeof sug.topSetIndex==='number')?sug.topSetIndex:Math.min(2,(ex.sets||[]).length-1);
+    if(s.role!=='top' && si!==topIdx) return;
     let targetReps = ex.targetReps || (state.settings.defaultRepTarget||8);
     // the wave's TOP set reps are the target (was reading a field that doesn't exist, so it fell back to the routine's reps)
     if(sug && sug.topReps) targetReps = sug.topReps;
     const reps = parseInt(s.reps)||0;
     if(reps >= targetReps){
+      const lp=getLiftProg(ex.name);
+      if((lp.week||1)>=4){ luOpen(ei,'one'); return; }   // finishing week 4 raises the max: let them pick how much
       toast('Top set hit! '+s.weight+' × '+reps+' · you move up a week when you finish', 3200);
-    }
+    } else if(ex._lvl){ ex._lvl=null; ex._bump=null; }
     return;
   }
 
@@ -3503,9 +3486,8 @@ function checkProgressionTrigger(ei, si){
     const goal = n * tr;
     const pres = ladderPrescribedWeight(ex);
     const counted = ladderRepsCounted(ex);
-    if(pres!=null && counted >= goal){
-      toast('Rep goal hit! '+counted+'/'+goal+' · weight goes up next time', 3200);
-    }
+    if(pres!=null && counted >= goal){ luOpen(ei,'hyp'); }
+    else if(ex._lvl){ ex._lvl=null; ex._bump=null; }   // un-did a set: the level up waits for the goal again
   }
 }
 function removeSet(ei,si){
@@ -3638,9 +3620,9 @@ function finishWorkout(updateRoutine){ window._finCheer=null;
       r.line1='Top set '+topLogged.weight+' × '+topLogged.reps+(topTargetReps?' · needed '+topTargetReps+'+':'');
       if(hitTop){
         updateE1RMFromTopSet(ex.name, topLogged.weight, topLogged.reps);
-        const next=advanceWaveWeek(ex.name);
+        const next=advanceWaveWeek(ex.name, ex._bump, ex._lvl&&ex._lvl.cur);
         const lp=getLiftProg(ex.name);
-        r.line2 = next===1 ? 'New max '+lp.tm+' '+unit+' · new cycle' : 'Week '+wkBefore+' → Week '+next;
+        r.line2 = next===1 ? (ex._bump===0 ? 'Max stays '+lp.tm+' '+unit+' (your pick) · new cycle' : 'New max '+lp.tm+' '+unit+' · new cycle') : 'Week '+wkBefore+' → Week '+next;
         r.win='up';
       } else {
         r.line2='Stay on Week '+wkBefore+' · try again next time';
@@ -3653,10 +3635,10 @@ function finishWorkout(updateRoutine){ window._finCheer=null;
         const inc=+(state.settings.plateIncrement)||2.5;
         r.line1=counted+' / '+goal+' reps at '+pres;
         if(counted>=goal){
-          // dumbbell/cable weights (under the bar weight) just go up one step; barbell weights snap to loadable plates
-          const next=(+pres < (+state.settings.barWeight||45)) ? Math.round((+pres+inc)*100)/100 : roundToInc(+pres+inc);
+          // you picked the jump on the Level up screen; otherwise dumbbell/cable weights go up one step and barbell weights snap to loadable plates
+          const next = ex._bump!=null ? luNext(pres, ex._bump) : ((+pres < (+state.settings.barWeight||45)) ? Math.round((+pres+inc)*100)/100 : roundToInc(+pres+inc));
           setLadderProg(ex.name,{weight:next,lastGoalHit:true,lastPrescribed:+pres,lastCounted:counted,lastGoal:goal});
-          r.line2='Next time: '+next+' '+unit; r.win='up';
+          r.line2 = ex._bump===0 ? 'Goal hit · staying at '+next+' '+unit+' (your pick)' : 'Next time: '+next+' '+unit; r.win='up';
         } else {
           setLadderProg(ex.name,{weight:+pres,lastGoalHit:false,lastCounted:counted,lastGoal:goal});
           r.line2='Stay at '+pres+' · '+(goal-counted)+' reps to go'; r.win=isPR?'pr':'stay';
