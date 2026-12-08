@@ -469,6 +469,8 @@ label{color:#9AA3B2}
 .pc-target em{font-style:normal;font-size:18px;color:#9AA3B2;margin-right:12px}
 .pc-bars{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.pc-bars>span{font-size:13px;color:#C3C9D4}
 .pc-bars .px-chip{height:36px}
+.pc-barnote{margin:-6px 0 10px;font-size:12px;color:#9AA3B2;min-height:0}
+.pc-barnote:empty{display:none}
 .pc-pic{border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:16px 10px 12px}.pc-pic svg{display:block}
 .pc-each{text-align:center;margin-top:10px;font-size:12px;color:#9AA3B2;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
 .pc-chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px;color:#F2F4F7}
@@ -1469,18 +1471,32 @@ function calcPlates(target,bar,unit){
 // ===== TOOLS: plate calculator, 1RM math helpers =====
 // Plate calculator: live picture of the bar. Colors by plate size (gym standard-ish).
 const PC_COLORS={lbs:{45:'#E05A4F',35:'#F2C230',25:'#5CC97B',10:'#5BA8F5',5:'#C9CFDA',2.5:'#8E949C'},kg:{25:'#E05A4F',20:'#5BA8F5',15:'#F2C230',10:'#5CC97B',5:'#C9CFDA',2.5:'#8E949C',1.25:'#6B7280'}};
-function showPlateCalc(prefill){
-  const unit=wkUnit(); const bar=+(state.settings.barWeight)||(unit==='lbs'?45:20);
-  window._pc={t:+prefill||(unit==='lbs'?135:60), bar};
+// Each exercise remembers its own bar (0 = plates only, for machines like hack squat or leg press).
+function pcBarFor(name){
+  const unit=wkUnit(), def=+(state.settings.barWeight)||(unit==='lbs'?45:20);
+  const m=name&&state.exerciseBar?state.exerciseBar[normName(name)]:undefined;
+  return (m!=null && !isNaN(+m)) ? +m : def;
+}
+function showPlateCalc(prefill, ei){
+  const unit=wkUnit();
+  const ex=(activeWorkout && ei!=null) ? activeWorkout.exercises[ei] : null;
+  const name=ex?ex.name:'';
+  const bar=pcBarFor(name);
+  window._pc={t:(prefill===''||prefill==null||isNaN(+prefill))?(unit==='lbs'?135:60):+prefill, bar, name};
   showModal('Plates',`<div id="pc-body"></div>`);
   pcDraw();
 }
-function pcSet(k,v){ const pc=window._pc; pc[k]=Math.max(0,+v||0); if(k==='bar'){ state.settings.barWeight=pc.bar; if(typeof _loadableCache!=='undefined') _loadableCache={}; saveData(state); } pcDraw(); }
+function pcSet(k,v){ const pc=window._pc; pc[k]=Math.max(0,+v||0);
+  if(k==='bar'){
+    if(pc.name){ if(!state.exerciseBar) state.exerciseBar={}; state.exerciseBar[normName(pc.name)]=pc.bar; saveData(state); }
+    else if(pc.bar>0){ state.settings.barWeight=pc.bar; if(typeof _loadableCache!=='undefined') _loadableCache={}; saveData(state); }
+  }
+  pcDraw(); }
 function pcStep(d){ const pc=window._pc; pcSet('t', Math.max(pc.bar, +(pc.t+d).toFixed(2))); }
 function pcDraw(){
   const el=document.getElementById('pc-body'); if(!el) return;
   const unit=wkUnit(), pc=window._pc, step=unit==='lbs'?5:2.5, COL=PC_COLORS[unit]||PC_COLORS.lbs;
-  const bars=unit==='lbs'?[45,35,25,15]:[20,15,10];
+  const bars=unit==='lbs'?[0,45,35,25,15]:[0,20,15,10];
   const res=calcPlates(pc.t,pc.bar,unit);
   const side=[]; (res.perSide||[]).forEach(p=>{ for(let i=0;i<p.count;i++) side.push(p.weight); });
   const made=pc.t<pc.bar?pc.bar:+(pc.bar+side.reduce((a,b)=>a+b,0)*2).toFixed(2);
@@ -1493,11 +1509,12 @@ function pcDraw(){
   el.innerHTML=`<div class="pc-top"><button type="button" class="pc-sb" aria-label="${step} less" onclick="pcStep(-${step})">−</button>
       <label class="pc-target"><small>Target</small><span><input type="number" inputmode="decimal" step="${step/2}" value="${pc.t}" aria-label="Target weight" onchange="pcSet('t',this.value)"><em>${unit}</em></span></label>
       <button type="button" class="pc-sb" aria-label="${step} more" onclick="pcStep(${step})">+</button></div>
-    <div class="pc-bars"><span>Bar</span>${bars.map(b=>`<button type="button" class="px-chip${pc.bar===b?' on':''}" onclick="pcSet('bar',${b})">${b} ${unit}</button>`).join('')}</div>
+    <div class="pc-bars"><span>Bar</span>${bars.map(b=>`<button type="button" class="px-chip${pc.bar===b?' on':''}" aria-pressed="${pc.bar===b}" onclick="pcSet('bar',${b})">${b} ${unit}</button>`).join('')}</div>
+    <p class="pc-barnote">${pc.bar===0?'No bar: plates only, for machines like hack squat or leg press. ':''}${pc.name?'Remembered for '+esc(pc.name)+'.':''}</p>
     <div class="pc-pic"><svg aria-hidden="true" viewBox="0 0 340 120" width="100%"><rect x="0" y="54" width="340" height="12" rx="3" fill="#8E949C"/><rect x="150" y="46" width="10" height="28" rx="2" fill="#B8BEC7"/><rect x="180" y="46" width="10" height="28" rx="2" fill="#B8BEC7"/>${rects}</svg>
       <div class="pc-each">Each side</div><div class="pc-chips">${pc.t<pc.bar?'<b class="pc-warn">Lighter than the bar</b>':(chips||'<b>Just the bar</b>')}</div></div>
     ${short?`<div class="pc-short">Can't make exactly ${pc.t}. This loads <b>${made} ${unit}</b> (${+(pc.t-made).toFixed(2)} ${unit} short).</div>`:''}
-    <p class="pc-total">Total on the bar: <b>${made} ${unit}</b> · same plates both sides</p>`;
+    <p class="pc-total">${pc.bar===0?'Total plates':'Total on the bar'}: <b>${made} ${unit}</b> · same plates both sides</p>`;
 }
 function showManualRest(ei){
   const ex = (typeof ei==='number' && activeWorkout) ? activeWorkout.exercises[ei] : null;
@@ -2537,13 +2554,13 @@ function wdAgain(id){
 
 
 
-const APP_VERSION='v97';
+const APP_VERSION='v98';
 const CHANGELOG = [
+  {v:'v98', date:'2026-12-08', items:['Plate calculator: new 0 bar for machines like hack squat and leg press (plates only)','Each exercise remembers its own bar. Pick 0 for hack squat and 45 for bench once, and they stay that way']},
   {v:'v97', date:'2026-12-07', items:['LEVEL UP! When a set earns a heavier weight, pick your jump: +2.5, +5 or +10 lbs (+1.25, +2.5 or +5 kg), or keep it the same','Cleaner What\'s new page']},
   {v:'v96', date:'2026-12-07', items:['Finish screen Done button is full size again','Cheers polish']},
   {v:'v95', date:'2026-12-07', items:['No rest timer after the very last set of the workout. You go straight to the big Finish workout button']},
   {v:'v94', date:'2026-12-07', items:['Finishing an exercise pops up a big cat cheer for 3 seconds with what you did and what\'s next (tap to close). The last exercise says YOU DID IT! and points to Finish workout']},
-  {v:'v93', date:'2026-12-07', items:['The rest timer remembers your choice for each exercise. Tap −15s or +30s once and that lift starts there next set and next workout']},
 ];
 // ===== ADMIN: version + changelog =====
 function renderAdmin(){
@@ -2575,6 +2592,7 @@ function stUnitApply(u,convert){
   const plan = u==='kg' ? 1.25 : 2.5;              // maxes and plan weights snap to loadable steps
   const log  = u==='kg' ? 0.5 : 1;                 // history keeps finer detail
   const cv=(v,step)=>{ if(v===''||v==null||isNaN(+v)||+v===0) return v; return Math.round((+v*f)/step)*step; };
+  if(state.exerciseBar) Object.keys(state.exerciseBar).forEach(k=>{ if(+state.exerciseBar[k]!==0) delete state.exerciseBar[k]; });
   if(convert){
     Object.keys(state.maxes||{}).forEach(k=>state.maxes[k]=cv(state.maxes[k],plan));
     Object.values(state.liftProg||{}).forEach(p=>{ p.tm=cv(p.tm,plan); p.e1rm=cv(p.e1rm,plan); });
@@ -2967,7 +2985,7 @@ function wkFocusCard(ex,ei,coming){
   return `<div class="wk-card${allDone?' celebrate':''}">${cat}${head}
     <div class="wk-tags"><span class="wk-tag hot">${esc(wkPlanTag(ex))}</span>${mode==='strength'&&oneRM?`<span class="wk-tag">1RM ${oneRM}</span>`:''}</div>
     <div class="wk-today"><div><div class="wk-elbl">${todayLbl}</div><div class="wk-hot">${todayVal}</div></div><div style="text-align:right"><div class="wk-elbl">Last time</div><div>${lastVal}</div></div></div>
-    <div class="wk-grid2"><button type="button" class="wk-tool" onclick="showPlateCalc(${ai>=0?wkSetW(sets[ai]):(sug&&sug.targetWeight?sug.targetWeight:"''")})">◎ Plates</button><button type="button" class="wk-tool" onclick="ex_toggleNote(${ei})">✎ ${ex.note?'Note':'Add note'}</button></div>
+    <div class="wk-grid2"><button type="button" class="wk-tool" onclick="showPlateCalc(${ai>=0?wkSetW(sets[ai]):(sug&&sug.targetWeight?sug.targetWeight:"''")},${ei})">◎ Plates</button><button type="button" class="wk-tool" onclick="ex_toggleNote(${ei})">✎ ${ex.note?'Note':'Add note'}</button></div>
     ${ex._noteOpen?`<textarea class="note-input" placeholder="Form cues, how it felt..." onchange="updateNote(${ei},this.value)">${esc(ex.note||'')}</textarea>`:(ex.note?`<p class="wk-notetxt">${esc(ex.note)}</p>`:'')}
     <div class="wk-cols"><span>Set</span><span>Weight</span><span>Reps</span><span style="text-align:center">Done</span></div>
     ${rows}
