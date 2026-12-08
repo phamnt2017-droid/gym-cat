@@ -391,6 +391,7 @@ label{color:#9AA3B2}
 .wk-rest-time{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--gc-acc);font-variant-numeric:tabular-nums}
 .wk-bar-btn{height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(14,17,22,.5);color:#F2F4F7;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .fin-bar{flex-direction:column;align-items:stretch;gap:8px}
+.fin-bar .gc-btn-big{flex:none;height:54px;width:100%}
 .fin-hero{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:10px;margin-bottom:14px;color:#F2F4F7}
 .fin-hero .fin-cat{position:static;width:128px;height:80px;margin:0}
 .fin-hero h1{margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.7)}
@@ -630,6 +631,40 @@ label{color:#9AA3B2}
 .yb-ready{animation:gcready .6s ease-in-out infinite}
 
 /* ===== YARN BALL REST TIMER ===== */
+.lv-tgl{width:52px;height:30px;border-radius:15px;border:none;cursor:pointer;position:relative;background:#3A4250;flex-shrink:0;padding:0}
+.lv-tgl.on{background:var(--gc-acc)}
+.lv-tgl span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.lv-tgl.on span{left:25px}
+.lv-sec{padding:14px;display:flex;flex-direction:column;gap:10px}
+.lv-lbl{font-size:12px;font-weight:700;color:#9AA3B2;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+.lv-lbl span{text-transform:none;letter-spacing:0;font-weight:600;color:#C3C9D4;font-size:13px}
+.lv-msg{display:flex;align-items:center;gap:8px}
+.lv-msg i{width:18px;font-style:normal;font-size:13px;color:#9AA3B2;text-align:right}
+.lv-msg .cb-input{flex:1;font-weight:500}
+.lv-del{width:40px;height:40px;border-radius:10px;border:none;background:transparent;color:#9AA3B2;font-size:18px;cursor:pointer;flex-shrink:0}
+.lv-add{height:46px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:transparent;color:#F2F4F7;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.lv-hint{font-size:12px;color:#9AA3B2;line-height:1.45}
+.ed-heart{position:absolute;font-size:22px;animation:edheart 2.2s ease-out infinite;pointer-events:none}
+@keyframes edheart{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.ed-pop{position:fixed;inset:0;z-index:320;background:rgba(8,10,14,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px calc(30px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;cursor:pointer;border:0;width:100%;color:#F2F4F7;font:inherit}
+.ed-bubble{padding:10px 22px;border-radius:999px;background:#F6EEE3;color:#0E1116;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:.02em;box-shadow:0 6px 24px rgba(0,0,0,.4);animation:edzoom .55s ease-out both}
+.ed-cat{position:relative;display:block;animation:edrise .45s .1s ease-out both}
+.ed-cat .gc-cat{position:static;margin:0;width:100%;height:auto;display:block;overflow:visible}.ed-cat .ed-paw{position:absolute;font-size:26px;display:inline-block;animation:edpaw .8s ease-in-out infinite}
+.ed-in{animation:edin .35s .35s ease-out both;width:100%;max-width:330px}
+.ed-name{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700}
+.ed-stat{font-size:15px;color:#C3C9D4;margin-top:4px}
+.ed-next{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;box-sizing:border-box}
+.ed-next small{display:block;font-size:12px;font-weight:700;color:#9AA3B2;letter-spacing:.06em}
+.ed-next b{display:block;font-size:20px}.ed-next em{display:block;font-style:normal;font-size:13px;color:#C3C9D4}
+.ed-barw{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:6px}
+.ed-bar{height:100%;background:var(--gc-acc,#F28C38);transform-origin:left;animation:edbar 3s linear both}
+.ed-hint{font-size:12px;color:#9AA3B2}
+@keyframes edzoom{0%{transform:scale(.2);opacity:0}55%{transform:scale(1.12);opacity:1}75%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes edrise{0%{transform:translateY(60px) scale(.8);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes edin{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes edbar{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes edpaw{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.ed-bubble,.ed-cat,.ed-in,.ed-cat .ed-paw{animation:none}}
 .yb-overlay{position:fixed;inset:0;z-index:300;background:rgba(10,12,16,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px calc(22px + env(safe-area-inset-bottom));box-sizing:border-box;animation:gcfade .25s ease-out;color:#F2F4F7}
 .yb-hide{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:#C9CFDA;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;min-height:44px}
 .yb-hide span{width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
@@ -993,6 +1028,9 @@ function defaultSetsForCategory(cat){
 }
 
 function getExerciseRestSecs(ex){
+  // Your last −15s / +30s choice for this exercise wins, in any routine.
+  const mem = ex && state.exerciseRest && state.exerciseRest[normName(ex.name)];
+  if(mem && +mem>0) return +mem;
   if(ex && ex.restSeconds && +ex.restSeconds>0) return +ex.restSeconds;
   // fallback category defaults
   return restForCategory(getCategory(ex));
@@ -1481,7 +1519,7 @@ const HELP_KB=[
   {q:['mix','training goal','which plan','strength or'],a:'Settings → Training goal. Mix (recommended) puts big lifts like bench, squat and deadlift on 1RM and everything else on Hypertrophy. You can switch a single lift on Progress → Your lifts.'},
   {q:['warm-up','warmup','warm up'],a:'The app no longer builds warm-up sets. Warm up your own way before your first working set.'},
   {q:['plate','plates','load the bar'],a:'During a workout tap Plates on the exercise. It shows which plates to put on each side of the bar.'},
-  {q:['rest timer','timer','rest'],a:'Rest starts by itself when you complete a set. Use −15 / +30 to adjust or Skip to end it. Change the default in Settings → Rest timer. It keeps counting if your phone locks.'},
+  {q:['rest timer','timer','rest'],a:'Rest starts by itself when you complete a set. Use −15 / +30 to adjust or Skip to end it. Your adjustment is remembered for that exercise, so it starts there next time. Change the default for everything else in Settings → Rest timer. It keeps counting if your phone locks.'},
   {q:['1rm','one rep','max','calculator'],a:'Progress → Your lifts shows each lift\'s max. Tap a lift to change it, or tap 1RM calculator: enter a heavy set and it estimates your max (average of Epley, Brzycki and Lombardi).'},
   {q:['export','backup','csv','json','transfer','excel'],a:'Settings → Backup. Export backup saves everything to a file. Export for Excel makes a spreadsheet. Import backup restores a file on any device.'},
   {q:['repeat last','fill from last','last time'],a:'During a workout tap ⋯ on an exercise → Fill from last time. It copies last session\'s weights and reps.'},
@@ -1836,7 +1874,7 @@ function render(){
     saveWorkoutDraft();
   } else {
     $('#nav').classList.toggle('hidden', currentPage==='routineEdit'||currentPage==='libBrowse'||currentPage==='finish'||currentPage==='guide'||(!!window._gdOn&&currentPage==='catBuilder'));
-    const pages={libBrowse:renderLibBrowse,guide:renderGuide,home:renderHome,routines:renderRoutines,maxes:renderMaxes,progress:renderProgress,help:renderHelp,history:renderHistory,settings:renderSettings,admin:renderAdmin,builder:renderBuilder,workoutDetail:renderWorkoutDetail,routineEdit:renderRoutineEdit,finish:renderFinish,catBuilder:renderCatBuilder};
+    const pages={libBrowse:renderLibBrowse,guide:renderGuide,home:renderHome,routines:renderRoutines,maxes:renderMaxes,progress:renderProgress,help:renderHelp,history:renderHistory,settings:renderSettings,admin:renderAdmin,love:renderLove,builder:renderBuilder,workoutDetail:renderWorkoutDetail,routineEdit:renderRoutineEdit,finish:renderFinish,catBuilder:renderCatBuilder};
     app.innerHTML=(pages[currentPage]||renderHome)();
   }
   bindNav();
@@ -2473,8 +2511,13 @@ function wdAgain(id){
 
 
 
-const APP_VERSION='v91';
+const APP_VERSION='v96';
 const CHANGELOG = [
+  {v:'v96', date:'2026-12-07', items:['Finish screen Done button is full size again','Cheers polish']},
+  {v:'v95', date:'2026-12-07', items:['No rest timer after the very last set of the workout. You go straight to the big Finish workout button']},
+  {v:'v94', date:'2026-12-07', items:['Finishing an exercise pops up a big cat cheer for 3 seconds with what you did and what\'s next (tap to close). The last exercise says YOU DID IT! and points to Finish workout']},
+  {v:'v93', date:'2026-12-07', items:['The rest timer remembers your choice for each exercise. Tap −15s or +30s once and that lift starts there next set and next workout']},
+  {v:'v92', date:'2026-12-07', items:['Switching lbs ↔ kg on the setup guide\'s starting-weights screen now converts the numbers you typed (165 lbs → 75 kg), not just the label']},
   {v:'v91', date:'2026-12-06', items:['New routines show the quick name picks (Push Day, Upper Body…), not just the setup guide','Tapping an exercise name scrolls it up so the phone keyboard doesn\'t hide the suggestions','Search lists the most common exercise first ("bench" → Bench Press before Bench Dip)']},
   {v:'v90', date:'2026-12-06', items:['Exercise names you already use are never swapped for the library name (so "Lat pull down" stays yours and keeps its history)','Search understands plurals: "chin ups", "dips", "lunges"']},
   {v:'v89', date:'2026-12-06', items:['Import: if a backup says kg but the numbers are clearly pounds (45 bar), the app asks which unit is right and fixes the label without changing your numbers','Import skips the new-user guide and drops the old theme setting']},
@@ -2573,7 +2616,7 @@ const CHANGELOG = [
 function renderAdmin(){
   return `<div class="header-bar"><button type="button" class="btn-exit" aria-label="Back" onclick="goBack()">‹</button><h1>Admin</h1></div>
   <div class="card">
-    <h2 style="margin:0 0 4px">Gym Cat ${APP_VERSION}</h2>
+    <h2 style="margin:0 0 4px;-webkit-user-select:none;user-select:none" onclick="loveTap()">Gym Cat ${APP_VERSION}</h2>
     <p class="muted text-sm">Builder notes only — does not affect training data.</p>
   </div>
   ${CHANGELOG.map(e=>`
@@ -2591,7 +2634,7 @@ function stStep(k,d,lo,hi,dec){ const cur=+state.settings[k]; let v=Math.round((
 function stUnit(u){
   const from=state.settings.unit||'lbs'; if(from===u) return;
   const has=Object.keys(state.maxes||{}).length||(state.workouts||[]).length||(state.routines||[]).some(r=>(r.exercises||[]).some(e=>e.startWeight));
-  if(!has) return stUnitApply(u,false);
+  if(!has || window._gdOn) return stUnitApply(u,true);   // nothing saved yet, or mid-setup: just convert, no question
   gcAsk({title:'Switch to '+u+'?', msg:'Your saved maxes, start weights and past workouts will be converted to '+u+', rounded to the nearest '+(u==='kg'?'0.5 kg':'1 lb')+'.', yes:'Switch to '+u, no:'Cancel'}, ()=>stUnitApply(u,true));
 }
 function stUnitApply(u,convert){
@@ -2608,6 +2651,8 @@ function stUnitApply(u,convert){
     (state.prPending||[]).forEach(x=>x.value=cv(x.value,plan));
     if(activeWorkout) (activeWorkout.exercises||[]).forEach(e=>(e.sets||[]).forEach(x=>{ x.weight=cv(x.weight,plan); x.prevWeight=cv(x.prevWeight,plan); }));
   }
+  // Numbers typed in the setup guide but not saved yet (e.g. a 165 lbs bench max) follow the unit too.
+  if(window._gd && window._gd.mx) Object.values(window._gd.mx).forEach(m=>{ ['max','w'].forEach(k=>{ if(m[k]!==''&&m[k]!=null&&!isNaN(+m[k])&&+m[k]!==0) m[k]=cv(m[k],k==='max'?plan:log); }); });
   state.settings.unit=u;
   if(u==='kg'){ state.settings.barWeight=20; state.settings.plateIncrement=1.25; } else { state.settings.barWeight=45; state.settings.plateIncrement=2.5; }
   if(typeof _loadableCache!=='undefined') _loadableCache={};
@@ -2644,7 +2689,7 @@ function renderSettings(){
       <button type="button" class="st-row st-link" onclick="importData()"><span class="st-txt"><b>Import backup</b><small>Restore from a backup file</small></span><span class="px-chev">›</span></button>
     </div>
     <h2 class="st-h">About</h2>
-    <div class="px-card"><div class="st-row"><span class="st-txt"><b>Version</b></span><span class="muted">${APP_VERSION}</span></div>
+    <div class="px-card"><div class="st-row" onclick="loveTap()" style="cursor:default;-webkit-user-select:none;user-select:none"><span class="st-txt"><b>Version</b></span><span class="muted">${APP_VERSION}</span></div>
       <button type="button" class="st-row st-link" onclick="currentPage='admin';render()"><span class="st-txt"><b>What's new &amp; admin</b></span><span class="px-chev">›</span></button></div>
     <h2 class="st-h danger">Danger zone</h2>
     <div class="px-card st-danger"><button type="button" class="st-row st-link" aria-expanded="${!!window._stDanger}" onclick="window._stDanger=!window._stDanger;render()"><span class="st-txt"><b style="color:#F87171">Clear all data</b><small>Deletes every routine, workout and max</small></span><span class="px-chev">${window._stDanger?'⌄':'›'}</span></button>
@@ -2827,7 +2872,7 @@ function renderActiveWorkout(){
     <button type="button" class="re-add" onclick="showAddExerciseModal()">+ Add exercise</button>
     <div style="height:110px"></div>
     ${bar}
-    ${renderRestOverlay()}`;
+    ${window._exPop?renderExDonePop():renderRestOverlay()}`;
 }
 // ===== FULL-SCREEN YARN BALL REST TIMER =====
 let restTotalSecs=0;
@@ -2864,6 +2909,19 @@ function restAdjust(d){
   syncRestFromClock();
   if(restSecondsLeft>restTotalSecs) restTotalSecs=restSecondsLeft;
   restTick();
+  restRemember(d);
+}
+// Remember the rest you chose for this exercise, so its next sets and future workouts start there.
+function restRemember(d){
+  const f=window._restFor; if(!f||!activeWorkout) return;
+  f.adj+=d;
+  const secs=Math.max(15, Math.min(600, f.base+f.adj));
+  if(!state.exerciseRest) state.exerciseRest={};
+  state.exerciseRest[normName(f.name)]=secs;
+  const ex=activeWorkout.exercises[f.ei]; if(ex && normName(ex.name)===normName(f.name)) ex.restSeconds=secs;
+  saveData(state); saveWorkoutDraft();
+  clearTimeout(window._restToastT);
+  window._restToastT=setTimeout(()=>toast(f.name+' rest: '+formatDuration(secs)+' from now on'),700);
 }
 // Rest timer tip bubbles (rotate every 10 seconds). Add more freely.
 const GC_TIPS=['Breathe deep','Shake it out','Sip some water','You got this'];
@@ -2964,7 +3022,7 @@ function wkFocusCard(ex,ei,coming){
   const fresh = allDone && Date.now() < ex._celebrateUntil;
   if(allDone && !ex._phrase){
     const n=(activeWorkout._celebCount||0) + (state.workouts||[]).length; // start somewhere different each workout
-    ex._phrase=GC_CHEERS[n % GC_CHEERS.length];
+    const ch=gcCheer(GC_CHEERS[n % GC_CHEERS.length]); ex._phrase=ch.t; ex._love=ch.love;
     activeWorkout._celebCount=(activeWorkout._celebCount||0)+1;
   }
   if(!allDone) ex._phrase=null;
@@ -3019,10 +3077,110 @@ function wkToggle(ei,si){
     const t=[...document.querySelectorAll('.toast')]; ex._goalMsg = t.some(el=>/goal hit|top set hit/i.test(el.textContent));
     t.forEach(el=>el.remove());
     if(restSecondsLeft>0) window._restHidden=true;
+    if(ex.sets[si] && ex.sets[si].done) exDonePop(ei);
     render();
   }
 }
-function wkCondDone(ei){ const ex=activeWorkout.exercises[ei]; if(condTimerExIndex===ei && condTimerRunning) stopCondTimer(ei,true); ex._done=true; saveWorkoutDraft(); render(); }
+// ===== LOVE NOTES (hidden): your own cheers, saved only on this phone =====
+function loveCfg(){ const S=state.settings; if(!S.love) S.love={on:false,name:'',freq:2,msgs:[],k:0,j:0}; return S.love; }
+function loveFill(t,L){ const nm=(L&&L.name)||''; const caps=t.replace(/\{name\}/gi,'')===t.replace(/\{name\}/gi,'').toUpperCase(); return t.replace(/\{name\}/gi, caps?nm.toUpperCase():nm); }
+function gcCheer(def){
+  const L=state.settings.love;
+  if(L && L.on){
+    const msgs=(L.msgs||[]).map(m=>String(m||'').trim()).filter(Boolean);
+    if(msgs.length){
+      L.k=(L.k||0)+1;
+      if(L.k % Math.max(1,+L.freq||2)===0){
+        const t=msgs[(L.j||0) % msgs.length]; L.j=(L.j||0)+1; saveData(state);
+        return {t:loveFill(t,L), love:true};
+      }
+      saveData(state);
+    }
+  }
+  return {t:def, love:false};
+}
+function loveTap(){
+  const now=Date.now(); if(!window._lvTaps||now-window._lvT0>2500){ window._lvTaps=0; window._lvT0=now; }
+  window._lvTaps++;
+  if(window._lvTaps>=5){ window._lvTaps=0; loveCfg(); currentPage='love'; window.scrollTo(0,0); render(); }
+}
+function loveSet(k,v){ const L=loveCfg(); L[k]=v; saveData(state); render(); }
+function loveMsg(i,v){ const L=loveCfg(); L.msgs[i]=v; saveData(state); }
+function loveAdd(){ const L=loveCfg(); if((L.msgs||[]).length>=10) return; L.msgs.push(''); saveData(state); render(); setTimeout(()=>{ const el=document.getElementById('lv-m'+(L.msgs.length-1)); if(el) el.focus(); },50); }
+function loveDel(i){ const L=loveCfg(); L.msgs.splice(i,1); saveData(state); render(); }
+function lovePreview(){
+  const L=loveCfg(); const msgs=(L.msgs||[]).map(m=>String(m||'').trim()).filter(Boolean);
+  if(!msgs.length) return toast('Add a message first');
+  window._lvPrev=(window._lvPrev||0); const t=loveFill(msgs[window._lvPrev % msgs.length],L); window._lvPrev++;
+  window._exPop={preview:true, love:true, last:false, nextI:-1, cheer:t, name:'Bench Press', stat:'4 sets · best set 95 × 8', nextName:'Lateral Raise', nextSub:'Preview only'};
+  clearTimeout(window._exPopT); window._exPopT=setTimeout(exPopClose,3000); render();
+}
+function renderLove(){
+  const L=loveCfg(); const msgs=L.msgs||[]; const fq=+L.freq||2;
+  const nm=esc(L.name||'');
+  return `<div class="header-bar"><button type="button" class="btn-exit" aria-label="Back" onclick="goBack()">‹</button><h1>💕 Love notes</h1></div>
+  <p class="text-sm" style="margin:-4px 4px 12px;color:#C9CFDA;text-shadow:0 1px 3px rgba(0,0,0,.9)">Hidden · saved only on this phone</p>
+  <div class="px-card"><div class="st-row"><span class="st-txt"><b>Love notes</b><small>Mix your messages into Mochi's cheers</small></span>
+    <button type="button" class="lv-tgl${L.on?' on':''}" role="switch" aria-checked="${!!L.on}" aria-label="Love notes" onclick="loveSet('on',${!L.on})"><span></span></button></div></div>
+  ${L.on?`<div class="px-card lv-sec" style="margin-top:12px">
+    <div class="lv-lbl">Her name</div>
+    <input class="cb-input" maxlength="24" value="${nm}" placeholder="Name" onchange="loveSet('name',this.value.trim())">
+    <div class="lv-lbl" style="margin-top:4px">How often</div>
+    <div class="st-goals" role="radiogroup" aria-label="How often" style="margin-top:0">${[[1,'Every cheer'],[2,'Every 2nd'],[3,'Every 3rd']].map(([v,l])=>`<button type="button" role="radio" aria-checked="${fq===v}" class="${fq===v?'on':''}" onclick="loveSet('freq',${v})"><b>${l}</b></button>`).join('')}</div>
+  </div>
+  <div class="px-card lv-sec" style="margin-top:12px">
+    <div class="lv-lbl">Your messages <span>${msgs.length} / 10</span></div>
+    ${msgs.map((m,i)=>`<div class="lv-msg"><i>${i+1}</i><input id="lv-m${i}" class="cb-input" maxlength="40" value="${esc(m)}" placeholder="${i===0?'YOU DID IT, '+(nm||'BABE').toUpperCase()+'!':'Type a message'}" oninput="loveMsg(${i},this.value)" onchange="render()"><button type="button" class="lv-del" aria-label="Remove message ${i+1}" onclick="loveDel(${i})">✕</button></div>`).join('')}
+    ${msgs.length<10?`<button type="button" class="lv-add" onclick="loveAdd()">+ Add message</button>`:`<div class="lv-hint" style="text-align:center">That's 10, the most you can add.</div>`}
+    <div class="lv-hint">Short and loud works best, like a cheer. Emojis are fine 💕 Type {name} to drop in her name.</div>
+  </div>
+  <button type="button" class="gc-btn-big" style="width:100%;height:54px;margin-top:14px" onclick="lovePreview()">👀 Preview a pop-up</button>`:''}
+  ${window._exPop&&window._exPop.preview?renderExDonePop():''}`;
+}
+// ===== EXERCISE DONE POP-UP: big cheer + what's next, 3 seconds, tap to close =====
+function exDonePop(ei){
+  const w=activeWorkout, ex=w.exercises[ei]; if(!ex) return;
+  const nextI=w.exercises.findIndex((e,i)=>i!==ei && !isExDone(e));
+  const last=nextI<0;
+  let stat='Done';
+  if((ex.type||'strength')==='strength'){
+    const d=(ex.sets||[]).filter(x=>x.done);
+    let best=null; d.forEach(x=>{ if(+x.weight>0&&+x.reps>0&&(!best||epleyE1RM(+x.weight,+x.reps)>epleyE1RM(+best.weight,+best.reps))) best=x; });
+    stat=d.length+' set'+(d.length===1?'':'s')+(best?' · best set '+(+best.weight)+' × '+(+best.reps):'');
+  } else if(ex.type==='timed') stat='Timed · '+formatDuration(ex.timeSeconds||0);
+  else if(ex.type==='amrap') stat='AMRAP · '+(ex.rounds||0)+' rounds';
+  if(last) stat+=' · that was the last one!';
+  let nextName='Finish workout', nextSub='See your wins and level ups';
+  if(!last){
+    const n=w.exercises[nextI]; nextName=n.name;
+    if(n.type==='timed') nextSub='Timed';
+    else if(n.type==='amrap') nextSub='AMRAP · '+(n.timeCap||10)+' min';
+    else { const ns=n.sets||[]; const wt=ns.length?wkSetW(ns[0]):0; nextSub=ns.length+' × '+(ns.length?wkSetR(ns[0]):(n.targetReps||'')) + (wt?' · '+wt+' '+wkUnit():''); }
+    if(restSecondsLeft>0) nextSub+=' · rest timer next';
+  }
+  if(!ex._phrase){ const k=(w._celebCount||0)+(state.workouts||[]).length; const ch=gcCheer(last?'YOU DID IT!':GC_CHEERS[k%GC_CHEERS.length]); ex._phrase=ch.t; ex._love=ch.love; w._celebCount=(w._celebCount||0)+1; }
+  window._exPop={ei, nextI, last, love:!!ex._love, cheer: ex._phrase, name:ex.name, stat, nextName, nextSub};
+  clearTimeout(window._exPopT); window._exPopT=setTimeout(exPopClose,3000);
+}
+function exPopClose(){
+  const p=window._exPop; if(!p) return;
+  clearTimeout(window._exPopT); window._exPop=null;
+  if(p.preview){ render(); return; }
+  if(activeWorkout && !p.last && p.nextI>=0 && activeWorkout.exercises[p.nextI]) activeWorkout._focus=p.nextI;
+  if(restSecondsLeft>0 && !p.last) window._restHidden=false;
+  render();
+}
+function renderExDonePop(){
+  const p=window._exPop; if(!p||(!activeWorkout&&!p.preview)) return '';
+  return `<button type="button" class="ed-pop" aria-label="${esc(p.name)} done. Up next: ${esc(p.nextName)}. Tap to continue" onclick="exPopClose()">
+    <span class="ed-bubble">${esc(p.cheer)}</span>
+    <span class="ed-cat"><span style="display:block;width:210px">${gcCatHeadSvg('gc-ed',{blink:true})}</span>${p.love?'<span class="ed-heart" style="left:-24px;top:30px">💕</span><span class="ed-heart" style="right:-20px;top:10px;animation-delay:.7s">💗</span><span class="ed-heart" style="left:40%;top:-10px;animation-delay:1.4s">💖</span>':'<span class="ed-paw" style="left:-26px;top:30px">🐾</span><span class="ed-paw" style="right:-26px;top:10px;animation-delay:.3s">🐾</span>'}</span>
+    <span class="ed-in"><span class="ed-name" style="display:block">${esc(p.name)} done ✓</span><span class="ed-stat" style="display:block">${esc(p.stat)}</span></span>
+    <span class="ed-in ed-next"><span style="font-size:26px">${p.last?'🏁':'💪'}</span><span style="flex:1"><small>UP NEXT</small><b>${esc(p.nextName)}</b><em>${esc(p.nextSub)}</em></span></span>
+    <span class="ed-in"><span class="ed-barw" style="display:block"><span class="ed-bar" style="display:block"></span></span><span class="ed-hint">Closes by itself in 3 s · tap anywhere to skip</span></span>
+  </button>`;
+}
+function wkCondDone(ei){ const ex=activeWorkout.exercises[ei]; if(condTimerExIndex===ei && condTimerRunning) stopCondTimer(ei,true); ex._done=true; saveWorkoutDraft(); exDonePop(ei); render(); }
 function wkDoNext(ei){
   const w=activeWorkout; const fi=wkFocusIndex();
   const coming=w.exercises.map((ex,i)=>i).filter(i=>i!==fi && !isExDone(w.exercises[i]));
@@ -3309,7 +3467,11 @@ function toggleSet(ei,si){
   if(s.done){
     if(s.weight===''&&s.prevWeight) s.weight=s.prevWeight;
     if(s.reps===''&&s.prevReps) s.reps=s.prevReps;
-    startRest(getCategory(ex), getExerciseRestSecs(ex));
+    const rs=getExerciseRestSecs(ex);
+    window._restFor={ei, name:ex.name, base:rs, adj:0};
+    // Last rep of the whole workout: no rest, just the big Finish button.
+    if(activeWorkout.exercises.every(isExDone)) stopRest();
+    else startRest(getCategory(ex), rs);
     checkProgressionTrigger(ei, si);
   }
   saveWorkoutDraft();
@@ -3428,7 +3590,7 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 
-function finishWorkout(updateRoutine){
+function finishWorkout(updateRoutine){ window._finCheer=null;
   stopRest(); stopCondTimer(condTimerExIndex,true);
   const w=activeWorkout;
   const exercises=w.exercises.map(ex=>{
@@ -3538,7 +3700,7 @@ function finishWorkout(updateRoutine){
   currentPage='finish'; window.scrollTo(0,0); render();
 }
 function finToggleSave(){ const f=window._fin; if(!f) return; f.saveRoutine=!f.saveRoutine; render(); }
-function finDone(){
+function finDone(){ window._finCheer=null;
   const f=window._fin;
   if(f){
     const routine=f.routineId?state.routines.find(r=>r.id===f.routineId):null;
@@ -3574,7 +3736,7 @@ function renderFinish(){
   } else if(f.changes.length){
     routineCard=`<h2 class="fin-h2">Routine changes</h2><div class="fin-card"><div class="fin-help" style="color:#C9CFDA">Today you ${esc(f.changes.join(', and '))}.</div><button type="button" role="switch" aria-checked="${f.saveRoutine}" class="fin-switch" onclick="finToggleSave()"><span>Save these changes to ${esc(f.name)}</span><span class="gc-track${f.saveRoutine?' on':''}"><span></span></span></button><div class="fin-help">${f.saveRoutine?'Next time '+esc(f.name)+' starts with today’s exercises and order.':esc(f.name)+' stays the way it was. Today is still saved in History.'}</div></div>`;
   }
-  return `<div class="fin-hero"><span class="wk-bubble big">You crushed it!</span>${gcCatSvg('gc-head-f').replace('class="gc-cat"','class="gc-cat fin-cat"')}
+  return `<div class="fin-hero"><span class="wk-bubble big">${esc((window._finCheer||(window._finCheer=gcCheer('You crushed it!'))).t)}</span>${gcCatSvg('gc-head-f').replace('class="gc-cat"','class="gc-cat fin-cat"')}
       <h1>${esc(f.name)} done</h1><div class="fin-sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})} · ${weekCount} workout${weekCount===1?'':'s'} this week</div></div>
     <div class="fin-stats"><div><b>${f.durMin} min</b><span>Time</span></div><div><b>${f.sets}</b><span>Sets</span></div><div><b>${gcFmtNum(f.volume)}</b><span>${wkUnit()} lifted</span></div></div>
     ${f.results.length?`<h2 class="fin-h2">How each lift went</h2><div class="fin-card fin-list">${rows}</div>`:''}
@@ -3751,7 +3913,7 @@ function goBack(){
   if(activeWorkout) return exitToHome();
   if(currentPage==='routineEdit' && window._reDirty) return gcAsk({title:'Leave without saving?', msg:'Your changes to this routine will be lost.', yes:'Leave', no:'Keep editing', danger:true}, ()=>{ window._reDirty=false; goBack(); });
   if(window._gdOn && (currentPage==='catBuilder'||currentPage==='routineEdit')) return gdGo(currentPage==='catBuilder'?1:(window._gd.rid?4:2));
-  const parent={history:'progress',maxes:'progress',admin:'settings',catBuilder:'settings',builder:'routines',workoutDetail:(window._detailFrom||'home'),routineEdit:'routines'};
+  const parent={history:'progress',maxes:'progress',admin:'settings',love:'settings',catBuilder:'settings',builder:'routines',workoutDetail:(window._detailFrom||'home'),routineEdit:'routines'};
   currentPage=parent[currentPage]||'home';
   window.scrollTo(0,0);
   render();
